@@ -11,8 +11,9 @@ const PORT = process.env.PORT || 3000;
 io.on("connection", (socket) => {
   console.log("Пользователь подключился:", socket.id);
 
-  socket.on("chat message", (msg) => {
-    io.emit("chat message", msg);
+  // Теперь сервер принимает объект с именем и текстом
+  socket.on("chat message", (data) => {
+    io.emit("chat message", data); // Пересылаем всем (и имя, и текст)
   });
 
   socket.on("offer", (data) => { socket.broadcast.emit("offer", data); });
